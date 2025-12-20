@@ -41,4 +41,4 @@ def predict(data: IrisInput):
 
 @app.get("/")
 def read_root():
-    return {"message": "Iris Classifier API is running."}
+    return {"health": "Iris Classifier API is running."}
