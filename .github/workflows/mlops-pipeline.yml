@@ -81,14 +81,14 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no -i $HOME/private_key \
           ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }} "
-            cd /home/ubuntu/Keerthiga/first-mlops-project &&
-            docker stop first-mlops || true &&
-            docker rm first-mlops || true &&
-            docker build -t first-mlops-project:latest . &&
+            cd /home/ubuntu/mlops &&
+            docker stop mlops-demo || true &&
+            docker rm mlops-demo || true &&
+            docker build -t mlops-demo-image:latest . &&
             docker run -d \
-              --name first-mlops \
+              --name mlops-demo  \
               -p 8080:8000 \
               --restart unless-stopped \
               -e MLFLOW_TRACKING_URI=${{ secrets.MLFLOW_TRACKING_URI }} \
-              first-mlops-project:latest
+              mlops-demo-image:latest
           "
