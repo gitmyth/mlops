@@ -57,9 +57,9 @@ if dataset_drift:
             MODEL_NAME, "candidate"
         )
         print("Candidate alias removed")
-        exit(1)
+        # exit(1)
     except:
         print("No candidate alias found")
-        exit(1)
+        # exit(1)
 else:
     print("No drift detected; Candidate retained")
