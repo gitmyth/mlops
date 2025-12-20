@@ -38,3 +38,7 @@ def predict(data: IrisInput):
         "class_name": LABELS[int(prediction[0])],
         "model_uri": MODEL_URI
     }
+
+@app.get("/")
+def read_root():
+    return {"message": "Iris Classifier API is running."}
